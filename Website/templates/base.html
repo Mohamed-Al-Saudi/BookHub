@@ -1,1 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
+    <title>BookHub</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <nav>
+        <a class="logo" href="{{ url_for('home') }}">
+            BookHub
+        </a>
+
+        <div class="nav-links">
+
+            <a href="{{ url_for('home') }}">Home</a>
+
+            {% if session.get('user_id') %}
+
+                <a href="{{ url_for('cart') }}">Cart</a>
+
+                <span>Hello, {{ session.get('name') }}</span>
+
+                <form action="{{ url_for('logout') }}"
+                      method="POST">
+                    <button type="submit">Logout</button>
+                </form>
+
+            {% else %}
+
+                <a href="{{ url_for('login') }}">Login</a>
+                <a href="{{ url_for('register') }}">Register</a>
+
+            {% endif %}
+
+        </div>
+    </nav>
+
+    <main class="container">
+
+        {% for message in get_flashed_messages() %}
+            <div class="message">
+                {{ message }}
+            </div>
+        {% endfor %}
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+    <footer>
+        <p>BookHub &copy; 2026 | Online Bookstore</p>
+    </footer>
+
+</body>
+</html>
