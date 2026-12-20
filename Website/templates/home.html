@@ -3,42 +3,151 @@
 {% block content %}
 
 <section class="hero">
-    <h1>Welcome to BookHub</h1>
-    <p>Your online bookstore. Discover your next favorite book.</p>
+    <div class="hero-content">
+
+        <span class="eyebrow">
+            EXPLORE OUR COLLECTION
+        </span>
+
+        <h1>Discover your next great book.</h1>
+
+        <p>
+            Explore books across computer science,
+            Islamic studies, science, history,
+            literature and more.
+        </p>
+
+        <a class="hero-button" href="#catalog">
+            Browse Books
+        </a>
+
+    </div>
 </section>
 
-<h2>Available Books</h2>
+<section class="category-section">
 
-<div class="book-grid">
+    <h2>Explore Categories</h2>
 
-    {% for book in books %}
+    <div class="categories">
 
-    <div class="book-card">
+        <a class="category-chip
+           {% if not category %}active{% endif %}"
+           href="{{ url_for('home') }}">
+            All Books
+        </a>
 
-        <div class="book-cover">
-            <span>{{ book.title }}</span>
-        </div>
+        {% for cat in categories %}
 
-        <h3>{{ book.title }}</h3>
+        <a class="category-chip
+           {% if category == cat %}active{% endif %}"
+           href="{{ url_for('home', category=cat) }}">
 
-        <p>Author: {{ book.author }}</p>
+            {{ cat }}
 
-        <p class="price">{{ book.price }} EGP</p>
+        </a>
 
-        <form action="{{ url_for('add_to_cart',
-                         book_id=book.id) }}"
-              method="POST">
-
-            <button type="submit">
-                Add to Cart
-            </button>
-
-        </form>
+        {% endfor %}
 
     </div>
 
-    {% endfor %}
+</section>
 
-</div>
+<section id="catalog">
+
+    <div class="section-heading">
+
+        <div>
+            <h2>
+                {{ category if category else "Book Collection" }}
+            </h2>
+
+            <p>{{ total }} books available</p>
+        </div>
+
+    </div>
+
+    <div class="book-grid">
+
+        {% for book in books %}
+
+        <article class="book-card">
+
+            <div class="cover-container">
+
+                <img src="{{ book.cover }}"
+                     alt="{{ book.title }}"
+                     loading="lazy"
+                     class="book-cover">
+
+            </div>
+
+            <div class="book-info">
+
+                <span class="book-category">
+                    {{ book.category }}
+                </span>
+
+                <h3>{{ book.title }}</h3>
+
+                <p class="author">
+                    {{ book.author }}
+                </p>
+
+                <div class="price">
+                    {{ "%.0f"|format(book.price) }} EGP
+                </div>
+
+                <form method="POST"
+                      action="{{ url_for('add_to_cart',
+                                         book_id=book.id) }}">
+
+                    <button class="add-button"
+                            type="submit">
+                        Add to Cart
+                    </button>
+
+                </form>
+
+            </div>
+
+        </article>
+
+        {% else %}
+
+        <p>No books found. Try another search.</p>
+
+        {% endfor %}
+
+    </div>
+
+    <div class="pagination">
+
+        {% if page > 1 %}
+
+        <a href="{{ url_for('home',
+                    page=page-1,
+                    category=category,
+                    q=query) }}#catalog">
+            Previous
+        </a>
+
+        {% endif %}
+
+        <span>Page {{ page }} of {{ pages }}</span>
+
+        {% if page < pages %}
+
+        <a href="{{ url_for('home',
+                    page=page+1,
+                    category=category,
+                    q=query) }}#catalog">
+            Next
+        </a>
+
+        {% endif %}
+
+    </div>
+
+</section>
 
 {% endblock %}
