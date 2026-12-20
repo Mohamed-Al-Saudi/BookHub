@@ -1,1 +1,44 @@
+{% extends "base.html" %}
 
+{% block content %}
+
+<section class="hero">
+    <h1>Welcome to BookHub</h1>
+    <p>Your online bookstore. Discover your next favorite book.</p>
+</section>
+
+<h2>Available Books</h2>
+
+<div class="book-grid">
+
+    {% for book in books %}
+
+    <div class="book-card">
+
+        <div class="book-cover">
+            <span>{{ book.title }}</span>
+        </div>
+
+        <h3>{{ book.title }}</h3>
+
+        <p>Author: {{ book.author }}</p>
+
+        <p class="price">{{ book.price }} EGP</p>
+
+        <form action="{{ url_for('add_to_cart',
+                         book_id=book.id) }}"
+              method="POST">
+
+            <button type="submit">
+                Add to Cart
+            </button>
+
+        </form>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}
