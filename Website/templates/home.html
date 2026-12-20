@@ -75,6 +75,7 @@
             <div class="cover-container">
 
                 <img src="{{ book.cover }}"
+                     data-fallback="{{ book.fallback_cover or '' }}"
                      alt="{{ book.title }}"
                      loading="lazy"
                      class="book-cover">
@@ -94,7 +95,7 @@
                 </p>
 
                 <div class="price">
-                    {{ "%.0f"|format(book.price) }} EGP
+                    {% if book.price_type == "estimated" %}~{% endif %}{{ "%.0f"|format(book.price) }} {{ currency }}
                 </div>
 
                 <form method="POST"
