@@ -4,6 +4,13 @@ document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll(".book-cover").forEach(img => {
 
         img.addEventListener("error", () => {
+
+            // First try the generated cover from the catalog.
+            if (img.dataset.fallback && img.src !== img.dataset.fallback) {
+                img.src = img.dataset.fallback;
+                return;
+            }
+
             img.style.display = "none";
 
             const fallback = document.createElement("span");
@@ -12,7 +19,7 @@ document.addEventListener("DOMContentLoaded", () => {
             fallback.className = "cover-fallback";
 
             img.parentElement.appendChild(fallback);
-        }, { once: true });
+        });
 
     });
 
