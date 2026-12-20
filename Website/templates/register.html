@@ -2,45 +2,76 @@
 
 {% block content %}
 
-<div class="form-box">
+<section class="auth-wrapper">
 
-    <h2>Create Account</h2>
+    <aside class="auth-side">
+        <span class="eyebrow">JOIN BOOKHUB</span>
+        <h1>Your next great read is waiting.</h1>
+        <p>
+            Create a free account to shop 1000+ books across
+            computer science, AI, Islamic studies, science,
+            history and literature.
+        </p>
+    </aside>
 
-    <form method="POST">
+    <div class="auth-card">
 
-        <label>Full Name</label>
+        <h2>Create account</h2>
+        <p class="auth-subtitle">It only takes a minute.</p>
 
-        <input type="text"
-               name="name"
-               placeholder="Enter your name"
-               required>
+        <form method="POST" novalidate>
 
-        <label>Email</label>
+            <div class="field">
+                <label for="name">Full name</label>
+                <input id="name" type="text" name="name"
+                       value="{{ form.name }}"
+                       placeholder="Your full name"
+                       autocomplete="name" required autofocus>
+            </div>
 
-        <input type="email"
-               name="email"
-               placeholder="Enter your email"
-               required>
+            <div class="field">
+                <label for="email">Email</label>
+                <input id="email" type="email" name="email"
+                       value="{{ form.email }}"
+                       placeholder="you@example.com"
+                       autocomplete="email" required>
+            </div>
 
-        <label>Password</label>
+            <div class="field">
+                <label for="password">Password</label>
+                <div class="password-wrap">
+                    <input id="password" type="password" name="password"
+                           placeholder="At least 8 characters"
+                           minlength="8" autocomplete="new-password" required>
+                    <button type="button" class="toggle-password"
+                            data-target="password">Show</button>
+                </div>
+                <div class="strength" id="strength" hidden>
+                    <span class="strength-bar"><i id="strength-fill"></i></span>
+                    <small id="strength-text"></small>
+                </div>
+            </div>
 
-        <input type="password"
-               name="password"
-               placeholder="Minimum 6 characters"
-               minlength="6"
-               required>
+            <div class="field">
+                <label for="confirm_password">Confirm password</label>
+                <input id="confirm_password" type="password"
+                       name="confirm_password"
+                       placeholder="Repeat your password"
+                       autocomplete="new-password" required>
+                <small class="field-hint" id="match-hint"></small>
+            </div>
 
-        <button type="submit">
-            Register
-        </button>
+            <button class="auth-submit" type="submit">Create account</button>
 
-    </form>
+        </form>
 
-    <p>
-        Already have an account?
-        <a href="{{ url_for('login') }}">Login</a>
-    </p>
+        <p class="auth-footer">
+            Already have an account?
+            <a href="{{ url_for('login') }}">Log in</a>
+        </p>
 
-</div>
+    </div>
+
+</section>
 
 {% endblock %}
