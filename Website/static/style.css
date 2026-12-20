@@ -399,3 +399,242 @@ footer p {
     color: var(--primary);
     padding: 20px;
 }
+/* ===================== Alerts ===================== */
+.alert.error {
+    background: #fbe9e7;
+    color: #a63a2b;
+}
+
+.alert {
+    transition: opacity .3s;
+}
+
+.nav-user {
+    color: var(--accent);
+    font-weight: 700;
+}
+
+/* ===================== Login / Register ===================== */
+.auth-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    max-width: 960px;
+    margin: 40px auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 18px 45px #0000001a;
+}
+
+.auth-side {
+    background:
+        linear-gradient(rgba(16, 44, 38, .93), rgba(16, 44, 38, .93)),
+        url("https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=900&q=70")
+        center / cover;
+    color: white;
+    padding: 48px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.auth-side h1 {
+    font-size: 34px;
+    line-height: 1.15;
+    letter-spacing: -1px;
+    margin: 14px 0;
+}
+
+.auth-side p {
+    color: #d6e3de;
+    line-height: 1.6;
+}
+
+.auth-card {
+    padding: 48px 40px;
+}
+
+.auth-card h2 {
+    margin: 0 0 6px;
+    font-size: 28px;
+}
+
+.auth-subtitle {
+    margin: 0 0 26px;
+    color: var(--muted);
+}
+
+.field {
+    margin-bottom: 18px;
+}
+
+.field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+
+.auth-card .field input {
+    width: 100%;
+    padding: 13px 14px;
+    font-size: 15px;
+    font-family: inherit;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #fbfaf7;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.auth-card .field input:focus {
+    outline: none;
+    border-color: var(--primary-light);
+    box-shadow: 0 0 0 4px #245b5020;
+    background: white;
+}
+
+.password-wrap {
+    position: relative;
+}
+
+.password-wrap input {
+    padding-right: 70px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--primary-light);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 6px 8px;
+}
+
+.auth-card .toggle-password:hover {
+    background: none;
+    color: var(--primary);
+}
+
+.auth-submit {
+    width: 100%;
+    margin-top: 6px;
+    padding: 14px;
+    font-size: 16px;
+}
+
+.auth-footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+    margin: 22px 0 0;
+}
+
+.auth-footer a {
+    color: var(--primary);
+    font-weight: 700;
+}
+
+.auth-footer a:hover {
+    text-decoration: underline;
+}
+
+.strength {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.strength-bar {
+    flex: 1;
+    height: 6px;
+    background: var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.strength-bar i {
+    display: block;
+    height: 100%;
+    width: 0;
+    transition: width .25s, background .25s;
+}
+
+.strength small,
+.field-hint {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.field-hint {
+    display: block;
+    margin-top: 6px;
+    min-height: 14px;
+}
+
+.field-hint.ok { color: #2e7d4f; }
+.field-hint.bad { color: #a63a2b; }
+
+@media (max-width: 800px) {
+    .auth-wrapper {
+        grid-template-columns: 1fr;
+        margin: 20px auto;
+    }
+
+    .auth-side {
+        padding: 28px 24px;
+    }
+
+    .auth-side h1 {
+        font-size: 24px;
+    }
+
+    .auth-card {
+        padding: 30px 24px;
+    }
+}
+
+/* ===================== Cart / Receipt polish ===================== */
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--surface);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+th, td {
+    padding: 14px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+}
+
+.bill {
+    margin: 24px 0;
+}
+
+.receipt {
+    max-width: 640px;
+    margin: 40px auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 36px;
+}
+
+.receipt h1 span {
+    color: var(--accent);
+}
+
+@media print {
+    .navbar, footer, .print-button { display: none; }
+}
