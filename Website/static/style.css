@@ -392,3 +392,10 @@ footer p {
         font-size: 15px;
     }
 }
+.cover-fallback {
+    font-size: 20px;
+    font-weight: 700;
+    text-align: center;
+    color: var(--primary);
+    padding: 20px;
+}
