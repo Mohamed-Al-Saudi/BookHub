@@ -67,7 +67,7 @@ BookHub/
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/Mohamed-Al-Saudi/BookHub/tree/main
+git clone https://github.com/Mohamed-Al-Saudi/BookHub/
 ```
 
 ### 2. Open the Website Folder
