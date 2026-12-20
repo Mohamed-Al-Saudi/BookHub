@@ -82,23 +82,13 @@ cd BookHub/Website
 pip install -r requirements.txt
 ```
 
-### 4. Creates data/books.json
-```bash
-python seed_books.py 
-```
-
-use this if a category ends up under 100
-```bash
-python seed_books.py --fill-estimated
-```
-
-### 5. Run the Application
+### 4. Run the Application
 
 ```bash
 python app.py
 ```
 
-### 6. Open the Website
+### 5. Open the Website
 
 Open your browser and visit:
 
