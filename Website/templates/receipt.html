@@ -1,1 +1,68 @@
+{% extends "base.html" %}
 
+{% block content %}
+
+<div class="receipt">
+
+    <h1>BookHub</h1>
+
+    <h2>Purchase Receipt</h2>
+
+    <hr>
+
+    <p>
+        <strong>Order ID:</strong>
+        {{ order.id }}
+    </p>
+
+    <p>
+        <strong>Customer:</strong>
+        {{ session.get('name') }}
+    </p>
+
+    <p>
+        <strong>Date:</strong>
+        {{ order.date }}
+    </p>
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>Book</th>
+                <th>Quantity</th>
+                <th>Subtotal</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for item in items %}
+
+            <tr>
+                <td>{{ item.title }}</td>
+                <td>{{ item.quantity }}</td>
+                <td>{{ item.subtotal }} EGP</td>
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+    <h2>Total: {{ order.total }} EGP</h2>
+
+    <p>Thank you for shopping at BookHub!</p>
+
+    <button class="print-button" onclick="window.print()">
+        Print Receipt
+    </button>
+
+    <a href="{{ url_for('home') }}">
+        Back to Home
+    </a>
+
+</div>
+
+{% endblock %}
