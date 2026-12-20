@@ -27,11 +27,11 @@
             <tr>
                 <td>{{ item.title }}</td>
 
-                <td>{{ item.price }} EGP</td>
+                <td>{{ "%.2f"|format(item.price) }} {{ currency }}</td>
 
                 <td>{{ item.quantity }}</td>
 
-                <td>{{ item.subtotal }} EGP</td>
+                <td>{{ "%.2f"|format(item.subtotal) }} {{ currency }}</td>
 
                 <td>
 
@@ -61,7 +61,7 @@
     <h2>Final Bill</h2>
 
     <p class="price">
-        Total: {{ total }} EGP
+        Total: {{ "%.2f"|format(total) }} {{ currency }}
     </p>
 
     <form action="{{ url_for('checkout') }}"
