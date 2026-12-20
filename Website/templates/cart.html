@@ -1,1 +1,88 @@
+{% extends "base.html" %}
 
+{% block content %}
+
+<h2>Shopping Cart</h2>
+
+{% if items %}
+
+<div class="table-container">
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>Book</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Subtotal</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for item in items %}
+
+            <tr>
+                <td>{{ item.title }}</td>
+
+                <td>{{ item.price }} EGP</td>
+
+                <td>{{ item.quantity }}</td>
+
+                <td>{{ item.subtotal }} EGP</td>
+
+                <td>
+
+                    <form action="{{ url_for('remove_from_cart',
+                                      book_id=item.id) }}"
+                          method="POST">
+
+                        <button class="remove" type="submit">
+                            Remove
+                        </button>
+
+                    </form>
+
+                </td>
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+<div class="bill">
+
+    <h2>Final Bill</h2>
+
+    <p class="price">
+        Total: {{ total }} EGP
+    </p>
+
+    <form action="{{ url_for('checkout') }}"
+          method="POST">
+
+        <button type="submit">
+            Confirm Purchase
+        </button>
+
+    </form>
+
+</div>
+
+{% else %}
+
+<p>Your shopping cart is empty.</p>
+
+{% endif %}
+
+<a href="{{ url_for('home') }}">
+    Continue Shopping
+</a>
+
+{% endblock %}
