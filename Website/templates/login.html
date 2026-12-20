@@ -2,37 +2,56 @@
 
 {% block content %}
 
-<div class="form-box">
+<section class="auth-wrapper">
 
-    <h2>Login</h2>
+    <aside class="auth-side">
+        <span class="eyebrow">WELCOME BACK</span>
+        <h1>Pick up where you left off.</h1>
+        <p>
+            Log in to manage your cart, check out faster
+            and keep a receipt of every order.
+        </p>
+    </aside>
 
-    <form method="POST">
+    <div class="auth-card">
 
-        <label>Email</label>
+        <h2>Log in</h2>
+        <p class="auth-subtitle">Enter your details to continue.</p>
 
-        <input type="email"
-               name="email"
-               placeholder="Enter your email"
-               required>
+        <form method="POST" novalidate>
 
-        <label>Password</label>
+            <input type="hidden" name="next" value="{{ next_url }}">
 
-        <input type="password"
-               name="password"
-               placeholder="Enter your password"
-               required>
+            <div class="field">
+                <label for="email">Email</label>
+                <input id="email" type="email" name="email"
+                       value="{{ email }}"
+                       placeholder="you@example.com"
+                       autocomplete="email" required autofocus>
+            </div>
 
-        <button type="submit">
-            Login
-        </button>
+            <div class="field">
+                <label for="password">Password</label>
+                <div class="password-wrap">
+                    <input id="password" type="password" name="password"
+                           placeholder="Enter your password"
+                           autocomplete="current-password" required>
+                    <button type="button" class="toggle-password"
+                            data-target="password">Show</button>
+                </div>
+            </div>
 
-    </form>
+            <button class="auth-submit" type="submit">Log in</button>
 
-    <p>
-        Don't have an account?
-        <a href="{{ url_for('register') }}">Register</a>
-    </p>
+        </form>
 
-</div>
+        <p class="auth-footer">
+            New to BookHub?
+            <a href="{{ url_for('register') }}">Create an account</a>
+        </p>
+
+    </div>
+
+</section>
 
 {% endblock %}
