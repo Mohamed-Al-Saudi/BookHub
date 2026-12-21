@@ -127,8 +127,7 @@ Software Engineering
 - Saif Hossam
 - Zaid Wael
 - Islam Soliman
-- Mohamed Khairy
-- Yousef Mohamed
+
 
 ## License
 
